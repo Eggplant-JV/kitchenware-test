@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>🍳 你的隐藏厨具属性测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdf8ed 0%, #fef5e6 100%);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* 标题区 */
+        .header {
+            text-align: center;
+            padding: 30px 20px 20px;
+            background: white;
+            border-radius: 40px 40px 30px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid #ffe0b5;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #e67e22;
+            margin-bottom: 10px;
+        }
+
+        .header h1 span {
+            font-size: 36px;
+        }
+
+        .header p {
+            color: #b85c00;
+            font-size: 14px;
+            background: #fff3e6;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 30px;
+        }
+
+        .sub {
+            font-size: 14px;
+            color: #b87c4a;
+            margin-top: 12px;
+        }
+
+        /* 题目卡片 */
+        .question-card {
+            background: white;
+            border-radius: 28px;
+            padding: 22px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #ffe6c9;
+            transition: all 0.2s;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 18px;
+            color: #3e2a1f;
+            margin-bottom: 18px;
+            line-height: 1.4;
+            padding-right: 8px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 14px;
+            background: #fefaf5;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #ffe0c2;
+        }
+
+        .option:hover {
+            background: #fff5ea;
+            border-color: #f5b87a;
+        }
+
+        .option input {
+            margin-top: 2px;
+            width: 20px;
+            height: 20px;
+            accent-color: #e67e22;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .option label {
+            font-size: 15px;
+            line-height: 1.45;
+            color: #4a3422;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        /* 提交按钮 */
+        .submit-btn {
+            background: linear-gradient(135deg, #e67e22, #f39c12);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 50px;
+            margin: 20px 0 25px;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(230,126,34,0.3);
+            transition: 0.2s;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* 结果卡片 */
+        .result-card {
+            background: white;
+            border-radius: 40px;
+            padding: 30px 24px;
+            text-align: center;
+            margin: 20px 0 30px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+            border: 2px solid #ffd9a5;
+        }
+
+        .result-emoji {
+            font-size: 80px;
+            margin-bottom: 10px;
+        }
+
+        .result-name {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .result-tag {
+            display: inline-block;
+            background: #fef0e3;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 14px;
+            color: #b85c00;
+            margin-bottom: 20px;
+        }
+
+        .result-desc {
+            font-size: 17px;
+            line-height: 1.6;
+            color: #4a3422;
+            text-align: left;
+            background: #fffbf5;
+            padding: 20px;
+            border-radius: 28px;
+            margin: 15px 0;
+        }
+
+        .restart-btn {
+            background: #f0e0d0;
+            color: #b85c00;
+            border: none;
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .progress {
+            text-align: center;
+            font-size: 13px;
+            color: #c28a5c;
+            margin: 10px 0 5px;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: #cfa87a;
+            padding: 20px 0 30px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1><span>🍳</span> 你的隐藏厨具属性</h1>
+        <p>✨ 20题 · 测测在别人眼里你是什么厨具 ✨</p>
+        <div class="sub">📌 每题选A或B · 测完自动出结果</div>
+    </div>
+
+    <div id="questionsArea"></div>
+    <button class="submit-btn" id="submitBtn">🔪 揭晓我的厨具属性 🥘</button>
+    <div id="resultArea" class="hidden"></div>
+    <footer>⚡ 趣味测试 · 仅供娱乐 · 分享给朋友测测看</footer>
+</div>
+
+<script>
+    // ======================= 20道题数据 =======================
+    const questions = [
+        { text: "朋友在群里@所有人 周末聚会，你会？", A: "A. “几点？在哪？带什么？有没有我不能去的人？”（开始连环追问）", B: "B. “👌” 一个字，然后当天准时出现" },
+        { text: "同事找你吐槽领导，你一般会？", A: "A. 比他还激动：“我早就想说了！上次那个方案……”（加入战斗）", B: "B. 听完点点头：“嗯嗯，确实，但先干活吧”（冷静撤离）" },
+        { text: "第一次见面的人对你说“你好可爱啊”，你的内心是？", A: "A. “哈哈真的吗？那你还发现我什么优点了吗？”（开始自我推销）", B: "B. “……谢谢”（心想：这人是不是对谁都这么说）" },
+        { text: "朋友失恋了找你哭诉，你会？", A: "A. 陪哭、陪骂、陪熬夜，第二天黑眼圈比他重", B: "B. 听10分钟，然后说：“走，带你吃顿好的，比男人管用”" },
+        { text: "你发了一条朋友圈，半小时没人点赞，你会？", A: "A. 删了重发，或者补一句“是不是没人理我”", B: "B. 无所谓，反正发给自己看的" },
+        { text: "喜欢的人发消息“在干嘛”，你会？", A: "A. 秒回：“刚洗完澡在吹头发！你呢你呢？”（附自拍一张）", B: "B. 等5分钟再回：“刚在忙，怎么了”" },
+        { text: "对象/暧昧对象和其他异性聊得很开心，你会？", A: "A. 表面笑嘻嘻，内心已经把ta的社交圈翻了三遍", B: "B. 直接走过去：“聊什么呢这么开心？我也听听”" },
+        { text: "对方忘记回复你的消息，隔了一天说“抱歉刚看到”，你会？", A: "A. “没关系～”（但内心写了一篇800字小作文）", B: "B. “哈哈没事，我也经常这样”" },
+        { text: "你觉得你在感情里更像哪种状态？", A: "A. 给很多很多，大到搬家小到点外卖都主动操心", B: "B. 给但要有来有往，不能只有我一个人在掏" },
+        { text: "朋友说“你谈恋爱之后变了好多”，你的反应是？", A: "A. “有吗？比如哪里变了？你说你说！”（认真追问）", B: "B. “人都会变的嘛”（心里想：关你啥事）" },
+        { text: "小组讨论时你的方案被否决了，你会？", A: "A. 当场解释三遍，散会后还在想“是不是我哪里没讲好”", B: "B. “行，那就按你们的来”（但心里已经划清责任边界）" },
+        { text: "你发现同事在背后说你坏话，你会？", A: "A. 难受好几天，反复回忆自己哪里得罪ta了", B: "B. 找机会当面问：“听说你对我有意见？聊聊？”" },
+        { text: "领导临时加活，说“这个很急”，你会？", A: "A. 放下所有事先做这个，哪怕加班到半夜", B: "B. 问清楚优先级和deadline，排进计划表" },
+        { text: "团队聚餐上，你会坐在？", A: "A. 挨着最熟的人，最好是角落", B: "B. 随便坐，跟谁都能聊两句" },
+        { text: "别人拜托你帮忙做一件你不想做的事，你会？", A: "A. 不好意思拒绝，然后自己做得很痛苦", B: "B. “不好意思啊我这边也忙不过来”" },
+        { text: "一个人在家的时候，你通常？", A: "A. 躺着刷手机，偶尔emo：“怎么没人找我”", B: "B. 追剧/打游戏/做饭/搞点小爱好，忙得很" },
+        { text: "你觉得自己是“想很多”的那种人吗？", A: "A. 是的，一句话我能解读出八层意思", B: "B. 不太会，别人说什么我就信什么" },
+        { text: "朋友评价你“看起来不好接近”，你会？", A: "A. “啊？我超好相处的！你要不要再了解一下？”（急着解释）", B: "B. “嗯，那是你还不够了解我”（笑一下，不解释）" },
+        { text: "遇到挫折的时候，你最先想到的是？", A: "A. 找人倾诉，说出来会好很多", B: "B. 自己消化，不想给别人添麻烦" },
+        { text: "如果给你的人生配一句话，你会选？", A: "A. “开心最重要啦！想那么多干嘛～”", B: "B. “管好自己，但行好事”" }
+    ];
+
+    // 结果数据
+    const results = [
+        { min: 35, max: 40, name: "糯米团子 🍡", tag: "粘人", emoji: "🍡", desc: "在别人眼里，你就像刚出锅的糯米团子，软软黏黏，谁碰谁想捏一把。你习惯粘着喜欢的人，也喜欢被人粘着，是那种让人想保护的甜系选手。" },
+        { min: 32, max: 34, name: "铸铁锅 🥘", tag: "独立", emoji: "🥘", desc: "在别人眼里，你像一口铸铁锅——自己就能撑起一桌菜。你不太需要别人照顾，反而是别人经常依赖你。独立是你的底色，但偶尔也可以让别人帮你端一下锅。" },
+        { min: 29, max: 31, name: "搪瓷杯 ☕", tag: "自信", emoji: "☕", desc: "在别人眼里，你像一只老式搪瓷杯。摔了会掉漆但不碎，有种“你随便，我OK”的底气。你不怕被人评价，因为你知道自己几斤几两。" },
+        { min: 26, max: 28, name: "不锈钢冰桶 ❄️", tag: "高冷", emoji: "❄️", desc: "在别人眼里，你像不锈钢冰桶——看起来冷冷的，不好接近。但熟悉你的人知道，冰过的酒反而更好喝。你的冷不是拒人千里，而是一种慢热的保护色。" },
+        { min: 23, max: 25, name: "玻璃杯 🥛", tag: "敏感", emoji: "🥛", desc: "在别人眼里，你像一只玻璃杯。透明、易碎、藏不住心事，但阳光照进来的时候会闪闪发光。你比大多数人更在意细节，也更懂得温柔。" },
+        { min: 20, max: 22, name: "砂锅 🫕", tag: "付出", emoji: "🫕", desc: "在别人眼里，你像一只砂锅——小火慢炖，把温柔都熬进汤里。你习惯先照顾别人，最后才想到自己。记得别烧干了，锅也需要休息。" },
+        { min: 0, max: 19, name: "漏勺 🥄", tag: "傻乎乎", emoji: "🥄", desc: "在别人眼里，你像一把漏勺——别人捞汤你捞渣，但你永远是饭桌上最快乐的那个。你的傻不是真的傻，而是一种“懒得精明”的天赋。" }
+    ];
+
+    // 存储用户答案 (每题选 A:2分, B:1分, 默认null)
+    let answers = new Array(20).fill(null);
+
+    // 渲染题目
+    function renderQuestions() {
+        const container = document.getElementById('questionsArea');
+        container.innerHTML = '';
+        questions.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.innerHTML = `
+                <div class="question-text">${idx+1}. ${q.text}</div>
+                <div class="options">
+                    <div class="option" data-q="${idx}" data-val="2">
+                        <input type="radio" name="q${idx}" id="q${idx}_a" value="2">
+                        <label for="q${idx}_a">${q.A}</label>
+                    </div>
+                    <div class="option" data-q="${idx}" data-val="1">
+                        <input type="radio" name="q${idx}" id="q${idx}_b" value="1">
+                        <label for="q${idx}_b">${q.B}</label>
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        // 绑定change事件
+        for (let i = 0; i < 20; i++) {
+            const radios = document.querySelectorAll(`input[name="q${i}"]`);
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    answers[i] = parseInt(e.target.value);
+                });
+            });
+        }
+    }
+
+    // 计算总分并显示结果
+    function showResult() {
+        // 检查是否全部答完
+        for (let i = 0; i < 20; i++) {
+            if (answers[i] === null) {
+                alert(`还有第 ${i+1} 题没选哦～ 选完再看你的厨具属性！🍳`);
+                return;
+            }
+        }
+
+        const total = answers.reduce((sum, val) => sum + val, 0);
+        
+        // 根据总分找结果
+        let matched = results.find(r => total >= r.min && total <= r.max);
+        if (!matched) matched = results[results.length-1];
+
+        // 隐藏题目区，显示结果
+        document.getElementById('questionsArea').style.display = 'none';
+        document.getElementById('submitBtn').style.display = 'none';
+        
+        const resultHtml = `
+            <div class="result-card">
+                <div class="result-emoji">${matched.emoji}</div>
+                <div class="result-name">${matched.name}</div>
+                <div class="result-tag">✨ ${matched.tag} · 别人眼里的你 ✨</div>
+                <div class="result-desc">${matched.desc}</div>
+                <button class="restart-btn" id="restartBtn">🔄 重新测试</button>
+            </div>
+        `;
+        
+        const resultArea = document.getElementById('resultArea');
+        resultArea.innerHTML = resultHtml;
+        resultArea.classList.remove('hidden');
+        
+        // 重新测试按钮
+        document.getElementById('restartBtn').addEventListener('click', () => {
+            // 重置答案
+            answers.fill(null);
+            // 清空所有radio
+            for (let i = 0; i < 20; i++) {
+                const radios = document.querySelectorAll(`input[name="q${i}"]`);
+                radios.forEach(radio => radio.checked = false);
+            }
+            // 显示题目区
+            document.getElementById('questionsArea').style.display = 'block';
+            document.getElementById('submitBtn').style.display = 'block';
+            resultArea.classList.add('hidden');
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    // 初始化
+    renderQuestions();
+    document.getElementById('submitBtn').addEventListener('click', showResult);
+</script>
+</body>
+</html>
